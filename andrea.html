@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz Cumpleaños Jeniffer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 1em;
+      animation: fadeInDown 2s ease;
+      z-index: 2;
+    }
+
+    p {
+      font-size: 1.5em;
+      z-index: 2;
+    }
+
+    /* Contenedor con imagen y sobre uno debajo del otro */
+    .img-container {
+      position: relative;
+      width: 250px;
+      margin-top: 1em;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .img-container img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+      animation: fadeIn 3s ease;
+      user-select: none;
+    }
+
+    /* Sobre: botón debajo de la foto */
+    .sobre {
+      width: 200px;
+      height: 130px;
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      color: #ff4081;
+      font-size: 1.2em;
+      user-select: none;
+    }
+
+    .sobre:hover {
+      transform: scale(1.05);
+    }
+
+    /* Modal fondo oscuro */
+    #modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 10;
+    }
+
+    #modal.abierto {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Carta modal */
+    #modal .carta {
+      background: white;
+      color: #ff4081;
+      border-radius: 15px;
+      max-width: 400px;
+      max-height: 80vh;
+      padding: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transform: scale(0.7);
+      opacity: 0;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      overflow-y: auto;
+      text-align: left;
+      font-size: 1em;
+      position: relative;
+    }
+
+    #modal.abierto .carta {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* Botón cerrar */
+    #modal .cerrar-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      font-size: 1.5em;
+      color: #ff4081;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Máquina de escribir */
+    .typewriter-text {
+      white-space: pre-wrap;
+      border-right: .15em solid #ff4081;
+      animation: typing 4s steps(60, end), blink .75s step-end infinite;
+      margin-top: 10px;
+    }
+
+    /* Animaciones */
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Corazón animado */
+    .heart {
+      font-size: 3em;
+      animation: beat 1s infinite;
+      z-index: 2;
+      margin-top: 10px;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* Corazones flotando */
+    .corazones {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .corazon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 50% 75%, 20% 100%, 0 35%);
+      opacity: 0.7;
+      animation: flotar 10s infinite ease-in;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) scale(1); }
+      100% { transform: translateY(-10vh) scale(0.5); }
+    }
+
+    /* Responsive para pantallas pequeñas */
+    @media (max-width: 480px) {
+      .img-container {
+        width: 90vw;
+      }
+
+      .img-container img {
+        width: 100%;
+        height: auto;
+      }
+
+      .sobre {
+        width: 90vw;
+        height: auto;
+        min-height: 100px;
+        font-size: 1em;
+        padding: 10px;
+      }
+
+      #modal .carta {
+        max-width: 90vw;
+        max-height: 70vh;
+        font-size: 0.9em;
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 2em;
+      }
+
+      p {
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 ¡Feliz Cumpleaños Jeniffer! 🎂</h1>
+  <p>Te quiero mucho 💖</p>
+
+  <div class="img-container">
+    <img src="jeniffer.jpg" alt="Foto de Jeniffer" />
+    <div class="sobre" onclick="abrirModal()">Abrir carta</div>
+  </div>
+
+  <div class="heart">❤️</div>
+
+  <div class="corazones" id="corazones"></div>
+
+  <!-- Modal -->
+  <div id="modal" onclick="cerrarModal(event)">
+    <div class="carta" onclick="event.stopPropagation()">
+      <button class="cerrar-btn" aria-label="Cerrar carta" onclick="cerrarModal()">×</button>
+      <h2>Querida Jeniffer 💌</h2>
+      <div class="typewriter-text" id="mensaje"></div>
+    </div>
+  </div>
+
+  <canvas id="confetti" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:9; pointer-events:none;"></canvas>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const mensaje = document.getElementById('mensaje');
+
+    function abrirModal() {
+      modal.classList.add('abierto');
+      mensaje.textContent = '';
+
+      const texto = `Hoy es un día muy especial porque celebramos tu vida, tu sonrisa y todo lo que eres.
+Quiero que sepas que te quiero con todo mi corazón, y deseo que este nuevo año esté lleno de amor, salud y alegría.
+¡Feliz cumpleaños! 🎂✨
+
+Con todo mi cariño,
+💖 Tu persona especial 💖`;
+
+      let i = 0;
+      function escribir() {
+        if (i < texto.length) {
+          mensaje.textContent += texto.charAt(i);
+          i++;
+          setTimeout(escribir, 35);
+        }
+      }
+      escribir();
+
+      lanzarConfeti();
+    }
+
+    function cerrarModal(event) {
+      if(event) event.stopPropagation();
+      modal.classList.remove('abierto');
+    }
+
+    // Corazones animados
+    const container = document.getElementById('corazones');
+    for (let i = 0; i < 50; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('corazon');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random() * 10) + 's';
+      heart.style.opacity = Math.random();
+      container.appendChild(heart);
+    }
+
+    // Confeti
+    function lanzarConfeti() {
+      const canvas = document.getElementById('confetti');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let pieces = [];
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 10 + 5,
+          color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+          tilt: Math.random() * 10 - 10
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let p of pieces) {
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.ellipse(p.x, p.y, p.r, p.r / 2, p.tilt, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+        update();
+      }
+
+      function update() {
+        for (let p of pieces) {
+          p.y += p.d;
+          p.tilt += 0.05;
+          if (p.y > canvas.height) {
+            p.y = 0;
+            p.x = Math.random() * canvas.width;
+          }
+        }
+      }
+
+      let interval = setInterval(draw, 30);
+      setTimeout(() => clearInterval(interval), 8000);
+    }
+  </script>
+
+</body>
+</html>
